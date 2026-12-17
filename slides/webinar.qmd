@@ -1,0 +1,594 @@
+---
+title: "Top 10 LaTeX Annoyances Professionals Spot at a Glance"
+author: "Jun Yan"
+institute: "Department of Statistics, University of Connecticut"
+date: ""
+aspectratio: 169
+bibliography: [../book.bib, webinar.bib]
+nocite: '@gopen1990science'
+csl: apa.csl
+link-citations: true
+format:
+  beamer:
+    theme: boxes
+    slide-level: 2
+    section-titles: false
+    header-includes: |
+      \definecolor{darkblue}{HTML}{003366}
+      \hypersetup{colorlinks=true,linkcolor=darkblue,citecolor=darkblue,urlcolor=darkblue}
+      \setbeamertemplate{navigation symbols}{}
+      \setbeamertemplate{footline}{%
+        \begin{beamercolorbox}[wd=\paperwidth,ht=2.5ex,dp=1ex,leftskip=1em,rightskip=1em]{section in head/foot}%
+          \usebeamerfont{page number in head/foot}%
+          \insertsectionhead\hfill\insertframenumber{} / \inserttotalframenumber
+        \end{beamercolorbox}%
+      }
+      \usefonttheme[onlymath]{serif}
+      \usepackage{amsmath,booktabs}
+---
+
+## Outline
+
+~~~{=latex}
+\setbeamertemplate{section in toc}[sections numbered]
+\tableofcontents[hideallsubsections]
+~~~
+
+# Top 10 LaTeX Annoyances
+
+## Why Writing Style Matters
+
+- Poor typesetting can damage great ideas.
+
+- In technical documents, poor LaTeX can interrupt readers' progress.
+
+- Gopen and Swan's reader-energy principle applies to technical typesetting:
+  predictable presentation makes reading easier [@gopen1990science].
+
+- The top 10 turn common distractions into practical fixes.
+
+- Beautiful typesetting could sell a mediocre paper.
+
+## How These Notes Grew
+
+- For years, I asked my PhD students to summarize five LaTeX skills after each
+  meeting.
+
+- One student gathered the tips into a document.
+
+- That document grew into the *Stat Writing Notes*, with further tips on
+  scientific writing added to serve more people.
+
+- As editor of the *ICSA Bulletin* and the ASA *LiDS Newsletter*, I created
+  LaTeX templates and trained my successors to use them.
+
+- I'm probably a top typesetter among statisticians (though I may be biased).
+
+- As editor of the *Journal of Data Science*, I used these top annoyances to
+  screen submissions.
+
+## 1. Missing Equation Punctuation
+
+Treat a display as a noun in the sentence. Punctuate it like inline math.
+
+**Inline** The score is $s_i = x_i$, where $x_i$ is observed.
+
+::: columns
+::: {.column width="49%"}
+**Before**
+
+The score is as follows:
+$$s_i = x_i$$
+where $x_i$ is observed.
+
+:::
+::: {.column width="49%"}
+**After**
+
+The score is
+$$s_i = x_i,$$
+where $x_i$ is observed.
+
+:::
+:::
+
+Avoid isolated displays. Omit filler such as "as follows" or "given by."
+
+Keep the continuing sentence on the next source line. A blank line starts a paragraph.
+
+## 2. Operators Set as Variables
+
+**Before** $log(x)$, $min_i x_i$
+
+**After** $\log(x)$, $\min_i x_i$
+
+Use `\log` and `\min` for upright letters and operator spacing.
+
+Look up predefined commands under **Operator Names** in the
+[AMS-LaTeX Reference Card](https://www.math.brown.edu/johsilve/ReferenceCards/LaTeXRefCard.v2.0.pdf#page=3)
+[@silverman2007refcard, p. 3].
+
+## 3. Inconsistent Notation
+
+**Variables in prose**
+
+**Before** The sample size is n.  
+**After** The sample size is $n$.
+
+**Before** The least-squares (LS) estimator is $\hat{\theta}_{LS}$.  
+**After** The least-squares (LS) estimator is $\hat{\theta}_{\mathrm{LS}}$.
+
+**Abbreviations across prose and equations**
+
+We report the true positive rate (TPR) for each classifier.
+TPR is the proportion of actual positives that the classifier identifies.
+
+**Before** $TPR = TP / (TP + FN)$
+
+**After** $\text{TPR} = \text{TP} / (\text{TP} + \text{FN})$
+
+TP and FN count true positives and false negatives.
+
+## 4. Hyphens Used as Minus Signs
+
+Use math mode for negative values in prose and tables.
+
+::: columns
+::: {.column width="49%"}
+**Before**
+
+The bias was -0.24.
+
+\begin{tabular}{lrrr}
+\toprule
+Method & Small & Medium & Large \\
+\midrule
+A & -0.24 & -0.18 & -0.12 \\
+B & -0.11 & -0.08 & 0.02 \\
+C & -0.06 & 0.03 & -0.01 \\
+\bottomrule
+\end{tabular}
+:::
+::: {.column width="49%"}
+**After**
+
+The bias was $-0.24$.
+
+\begin{tabular}{lrrr}
+\toprule
+Method & Small & Medium & Large \\
+\midrule
+A & $-0.24$ & $-0.18$ & $-0.12$ \\
+B & $-0.11$ & $-0.08$ & 0.02 \\
+C & $-0.06$ & 0.03 & $-0.01$ \\
+\bottomrule
+\end{tabular}
+:::
+:::
+
+In `xtable`, set `math.style.negative = TRUE` for numeric columns
+[@dahl2026xtable].
+
+For text cells containing trusted LaTeX such as `$-0.24$`,
+`sanitize.text.function = identity` preserves the markup and skips escaping.
+
+## 5. Missing Parentheses Change the Calculation
+
+Parentheses are easy to lose when converting a displayed fraction to inline
+slash notation. The fraction bar groups the whole numerator:
+
+$$
+t = \frac{\bar X - \mu_0}{S/\sqrt n}.
+$$
+
+**Before** $t = \bar X - \mu_0 / (S/\sqrt n)$
+
+**After** $t = (\bar X - \mu_0) / (S/\sqrt n)$
+
+The first expression divides only $\mu_0$ by the standard error.
+The corrected expression divides the entire difference.
+
+Avoid starting a sentence with a mathematical symbol. Instead of
+“$t = 2.1$ indicates evidence against the null,” write
+“The test statistic is $t = 2.1$, indicating evidence against the null.”
+
+## 6. Spreadsheet Grids in Tables
+
+::: columns
+::: {.column width="49%"}
+**Before**
+
+\begin{tabular}{|l|c|}
+\hline
+Method & RMSE \\ \hline
+A & 0.42 \\ \hline
+B & 0.29 \\ \hline
+\end{tabular}
+:::
+::: {.column width="49%"}
+**After**
+
+\begin{tabular}{lr}
+\toprule
+Method & RMSE \\ \midrule
+A & 0.42 \\
+B & 0.29 \\ \bottomrule
+\end{tabular}
+:::
+:::
+
+- Use `booktabs` for the top, header, and bottom rules. Leave enough space
+  between rows [@puschel-nice-tables].
+- Align comparable numbers at the decimal point and report them to a
+  consistent precision.
+- Write a caption that explains the table on its own. Put it above the
+  table unless the journal specifies otherwise.
+- If the table is too wide, simplify the layout before reducing the font
+  size [@schifano-yan-notes].
+
+## 7. Raster Line Art
+
+::: columns
+::: {.column width="49%"}
+**Raster PNG (300 dpi, 64.5 kB)**
+
+![](line.png){width=90%}
+:::
+::: {.column width="49%"}
+**Vector PDF (4.6 kB)**
+
+![](line.pdf){width=90%}
+:::
+:::
+
+For typical statistical line plots, a vector PDF is often smaller and stays
+sharp when enlarged. Both examples use the same R plotting code.
+
+Converting a PNG to PDF preserves the pixels. Export the vector PDF directly
+from the plotting code.
+
+## 8. Hard-Coded Cross-References
+
+The introduction ends with a roadmap. Inserting a Data section before Methods
+shifts Methods to Section 3 and Results to Section 4.
+
+**Hard-coded roadmap after the insertion**
+
+> The rest of the paper is organized as follows. Section 2 describes the
+> methods. Section 3 reports the results.
+
+**Roadmap with live references after the same insertion**
+
+> The rest of the paper is organized as follows. Section 3 describes the
+> methods. Section 4 reports the results.
+
+Place `\label{sec:methods}` after the Methods heading and cite it with
+`Section~\ref{sec:methods}`. For a figure or table, put its label after the caption.
+
+Use descriptive labels with consistent prefixes: `sec:`, `tab:`, `fig:`,
+`eq:`, and `alg:`.
+
+## 9. Misusing `\citet` and `\citep`
+
+**Authors as the subject**
+
+**Before** (Morris et al., 2019) outline ADEMP.  
+**After** @morris2019using outline ADEMP.
+
+**Citation supporting a complete statement**
+
+**Before** We followed ADEMP Morris et al. (2019).  
+**After** We followed ADEMP [@morris2019using].
+
+## 10. Unquality-Controlled BibTeX
+
+**Before, under a lowercasing style** Comparing mcmc methods in r.
+
+**After, under the same style** Comparing MCMC methods in R.
+
+Protect acronyms and names with braces, such as `{MCMC}` and `{R}`.
+
+Use title case for journal and book titles in the `.bib` file, for example
+*Statistics in Medicine*. This preserves the intended capitalization when
+the bibliography style prints titles as entered.
+
+Google Scholar's BibTeX exports often omit fields. Check the published record
+and fill in missing details such as the volume, issue, page range or article
+number, and DOI.
+
+# Bonus Tips
+
+## Bonus 1: Make the Source and Draft Easier to Read
+
+::: columns
+::: {.column width="50%"}
+**Source formatting**
+
+\small
+
+- Aim for at most 80 characters per line.
+- Keep inline math on one source line.
+- Put spaces around math operators in the source.
+- Leave two blank lines between paragraphs [@schifano-yan-notes].
+
+**Review drafts**
+
+- Enable line numbers with `lineno` and `\linenumbers` if permitted.
+- Use bold sparingly so key terms stand out.
+
+:::
+::: {.column width="48%"}
+**Harder to scan**
+
+\small
+
+~~~tex
+We computed $b=\bar\theta-\theta_0$.
+
+We summarized the results.
+~~~
+
+**Easier to scan**
+
+~~~tex
+We computed
+$b = \bar\theta - \theta_0$.
+
+
+We summarized the results.
+~~~
+
+Both snippets typeset identically.
+:::
+:::
+
+## Bonus 2: Spot Two Typographic Details
+
+**Before**
+
+We used the Kolmogorov-Smirnov test. The derivative of $f$ is
+
+$$f'(x) = \frac{df}{dx}.$$
+
+**After**
+
+We used the Kolmogorov–Smirnov test. The derivative of $f$ is
+
+$$f'(x) = \frac{\mathrm{d}f}{\mathrm{d}x}.$$
+
+What typographic details changed?
+
+<!--
+Presenter cue: In LaTeX text, type Kolmogorov--Smirnov to set an en dash
+between the two surnames. For upright differential d's, type
+\frac{\mathrm{d}f}{\mathrm{d}x}. Follow the journal's convention for
+differentials if it specifies one.
+-->
+
+## Bonus 3: Where Should the Table Rules Stop?
+
+The partial rules underline columns 2–3 and 4–5.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Training} & \multicolumn{2}{c}{Test} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Method & Bias & RMSE & Bias & RMSE \\
+\midrule
+A & $-0.02$ & 0.29 & 0.01 & 0.31 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Count columns from 1, including the stub. The `(lr)` option trims both ends,
+keeping adjacent rules distinct [@fear2020booktabs]. For the Training group, use
+`\cmidrule(lr){2-3}`.
+
+## Bonus 4: Multiple Keys in `\citet`
+
+- **After “see”:** Use a multi-key `\citet` in a source-list phrase.  
+  For further discussion, see Gopen and Swan (1990); Noble (2017).
+
+- **As sentence subjects:** A multi-key `\citet` cannot serve as a subject.
+  Cite the authors separately and connect them in the sentence.  
+  Gopen and Swan (1990) and Noble (2017) both offer advice for scientific
+  authors.
+
+- **For parenthetical support:** Group both works with `\citep{key1,key2}`
+  [@daly2010natbib, sec. 2.3].
+
+## Bonus 5: How Do You Punctuate `cases`?
+
+Define the indicator by
+
+$$
+I(x) = \begin{cases}
+  1, & x > 0, \\
+  0, & x \le 0.
+\end{cases}
+$$
+
+The inequalities state the conditions directly. "If" is optional.
+The final period closes the sentence.
+
+See the `cases` documentation in section 3.7 of the AMS guide
+[@amsmath2020guide, sec. 3.7].
+
+## Bonus 6: Choose Keywords That Complement the Title
+
+**Example title** Bootstrap Confidence Intervals for Regression with Missing
+Covariates
+
+**Before (unsorted and repeated from the title)**  
+Regression, Missing covariates, Bootstrap, Confidence intervals
+
+**After (alphabetical)**  
+Complete-case analysis, Coverage probability, Missing at random
+
+Keywords help readers find papers in database searches. Since the title is
+searchable too, keywords should add relevant terms rather than repeat its wording.
+
+- Alphabetize the list unless the journal requests a different order.
+
+[Statistical Writing notes on keywords](https://statds.github.io/stat-writing/writing-specific-sections.html#keywords)
+
+## Bonus 7: Show Tracked Changes with Git and latexdiff
+
+Track the LaTeX source in Git. Tag the submitted commit with
+`git tag submitted` before you start revising.
+
+~~~bash
+latexdiff-vc --git --pdf -r submitted main.tex
+~~~
+
+This compares the tagged source with your working copy of `main.tex`
+[@tilmann2025latexdiff].
+The excerpt below shows the diff for our sample manuscript.
+
+\begin{center}
+\includegraphics[width=0.82\linewidth,trim=120bp 585bp 120bp 115bp,clip]{diff.pdf}
+\end{center}
+
+Deletions are struck through and additions are underlined. Check the generated
+PDF before sharing it with the clean manuscript and response letter.
+
+# Tips on Revision and Responding to Reviewers
+
+## Revise the Manuscript as Well as the Reply
+
+Suppose a reviewer asks whether lower RMSE demonstrates lower bias.
+
+**In the manuscript** State the result in terms of RMSE. Report bias separately
+if you evaluated it.
+
+**In the reply** Explain which claim you revised, identify its location, and
+point to any new evidence you added.
+
+Check that the abstract, results, and discussion now make the same claim.
+
+## Respond Point by Point
+
+1. Open with a short overview of the major changes.
+2. Quote each comment and put your reply directly beneath it. Address every
+   request when a comment raises several points.
+3. Put clarifications in the manuscript. Future readers may have the same
+   question as the reviewer.
+4. End every reply by stating what changed in the paper and where. Quote key
+   revised text so the reply stands on its own.
+
+If a requested change is infeasible, explain why and state how the manuscript
+now describes the limitation [@noble2017rules].
+
+## From Comment to Revision
+
+**Reviewer 1, Comment 2a**
+
+> The score equation is difficult to read.
+
+**Response.** The display completes the sentence defining the score.
+In that definition, we now set the logarithm upright and end the display
+with a period.
+
+**Reviewer 1, Comment 2b**
+
+> The text refers to Figure 2, but the group scores appear in Figure 1.
+
+**Response.** The text should point to the group-score plot.
+In the sentence introducing that plot, we now use a cross-reference to the
+figure captioned "Scores by group."
+
+# TexPro Demo
+
+## Share TexPro
+
+Follow the installation instructions in the
+[TexPro README](https://github.com/jyan-soft/texpro#readme) [@texpro].
+Invoke the skill in Codex with `$texpro`.
+
+The skill directs the agent to inspect the manuscript and preamble, preserve
+meaning, and explain each proposed change with its location and expected effect.
+The author decides whether an edit changes a definition or the scope of a claim.
+
+## Agent Demo
+
+Open the Monte Carlo tutorial in `slides/pi/demo.tex` and ask the agent:
+
+~~~text
+Use $texpro to audit slides/pi/demo.tex.
+Inspect the bibliography and the R script.
+Give file and line numbers, proposed edits, and reasons.
+Flag any change to the statistical meaning for author review.
+Leave the files untouched.
+~~~
+
+Compare the proposed edits with the compiled manuscript in `slides/pi/demo.pdf`.
+
+## TexPro Findings: Equations and Notation
+
+Locations are relative to `slides/pi/`.
+
+- **Equation punctuation** (`demo.tex:27–42`). Complete the integral and
+  indicator sentences with periods inside the displays. Introduce the isolated
+  estimator with “The resulting estimator is” and give it a period.
+- **Named operators** (`demo.tex:50`). Use `\log` for logarithms. For this plot,
+  write “RMSE versus sample size on log-log axes” to describe what is plotted.
+- **Consistent notation** (`demo.tex:46,50,57`). Use `$n$` for sample size and
+  keep RMSE upright, including `$\text{RMSE}$` in math.
+- **Missing parentheses** (`demo.tex:46`). In the relative error, group
+  $\hat\pi - \pi$ so the entire difference is divided by $\pi$.
+
+## TexPro Findings: Tables and Figures
+
+- **Math minus** (`sim.R:16–21`, `results.tex:1–3`). Generate entries such as
+  `$-0.5816$` for negative values.
+- **Table grid and precision** (`demo.tex:52–61`, `sim.R:16–21`). Use
+  `booktabs`, remove the generated row rules, align numbers, and use consistent
+  precision. Give the table a descriptive caption above it.
+- **Raster line art** (`demo.tex:65`, `sim.R:30–36`). The 300 dpi PNG looks
+  sharp at normal size. The source reveals that it is raster. Include the
+  vector `errors.pdf` already exported by the plotting code. Explain the two
+  panels and the zero line in the caption.
+
+## TexPro Findings: Citations and References
+
+- **Hard-coded references** (`demo.tex:23,50,79`). Label headings and captions.
+  Use live references such as `Section~\ref{sec:methods}` and
+  `Table~\ref{tab:results}`. Check their targets after rebuilding.
+- **Swapped citations** (`demo.tex:21,23,46`). Use `\citet` when the authors
+  are the subject of “outline” or follow “in.” Use `\citep` after the complete
+  sentence about the simulation framework.
+- **BibTeX capitalization** (`refs.bib:3,12`). Protect `{STAT}` in the course
+  title and use `Statistics in Medicine` as the journal name.
+
+## TexPro Findings: Writing and Review Style
+
+- **Keywords** (`demo.tex:17`). Add alphabetized search terms such as
+  Bernoulli trials, convergence rate, and hit-or-miss integration.
+- **Prose** (`demo.tex:14,50,71,75`). Lead with the measured result and keep
+  the abstract, results, and conclusion within its scope.
+- **Display details** (`demo.tex:27–37`). Use an upright differential and
+  punctuate the cases. Drop “is given by” and “as follows.”
+- **Source and review style** (`demo.tex:21,23,46,50,71`). Wrap at about
+  80 columns, keep inline math together, and use two blank lines between
+  paragraphs. Use bold sparingly and add review line numbers if permitted.
+
+See `slides/pi/audit.md` for the audit findings, the added grouping example,
+and build checks.
+
+## Questions and Materials
+
+- Pi tutorial and simulation files in `slides/pi/`
+
+- [TexPro skill](https://github.com/jyan-soft/texpro)
+
+- [Statistical Writing notes](https://statds.github.io/stat-writing/)
+
+- [Writing demo repository](https://github.com/jun-yan/writing-demo)
+
+## References {.allowframebreaks}
+
+\footnotesize
+
+::: {#refs}
+:::
