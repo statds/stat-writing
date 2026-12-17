@@ -457,6 +457,20 @@ The excerpt below shows the diff for our sample manuscript.
 Deletions are struck through and additions are underlined. Check the generated
 PDF before sharing it with the clean manuscript and response letter.
 
+## Bonus 8: Normal Space After Abbreviations
+
+Use a control space (`\ `) after an abbreviation when the period does not end
+the sentence. It requests ordinary interword spacing instead of sentence
+spacing:
+
+**Acronyms** `U.S.A.\ offices`; `Ph.D.\ students`
+
+**Lowercase abbreviations** `e.g.\ the plot`; `etc.\ in the appendix`
+
+TeX usually recognizes a period after an uppercase letter as an abbreviation
+period. The control space is especially useful after abbreviations ending in
+lowercase letters.
+
 # Tips on Revision and Responding to Reviewers
 
 ## Revise the Manuscript as Well as the Reply
