@@ -15,6 +15,8 @@ format:
     navigation: horizontal
     header-includes: |
       \addtobeamertemplate{headline}{}{\vskip0.25in}
+      \setbeamercolor{navigation symbols}{fg=structure.fg}
+      \setbeamercolor{navigation symbols dimmed}{fg=structure.fg!70}
       \setbeamertemplate{footline}[page number]
       \usefonttheme[onlymath]{serif}
       \usepackage{amsmath, amssymb, booktabs}

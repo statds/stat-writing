@@ -13,9 +13,12 @@ format:
     pdf-engine: pdflatex
     theme: boxes
     slide-level: 2
+    navigation: horizontal
     section-titles: false
     header-includes: |
       \addtobeamertemplate{headline}{}{\vskip0.25in}
+      \setbeamercolor{navigation symbols}{fg=structure.fg}
+      \setbeamercolor{navigation symbols dimmed}{fg=structure.fg!70}
       \definecolor{darkblue}{HTML}{003366}
       \hypersetup{colorlinks=true,linkcolor=darkblue,citecolor=darkblue,urlcolor=darkblue}
       \setbeamertemplate{footline}{%
