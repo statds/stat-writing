@@ -469,6 +469,8 @@ ordinary interword spacing:
 
 TeX usually recognizes a period after an uppercase letter as an abbreviation
 period, so `U.S.A. offices` and `Ph.D. students` already get ordinary spacing.
+To end a sentence after an uppercase acronym, put `\@` before the final
+period: `The meeting is in the U.S.A\@. Next, we will discuss ...`
 
 # Tips on Revision and Responding to Reviewers
 
