@@ -19,3 +19,6 @@ _book/
 *.knit.md
 
 /.quarto/
+
+# Rendered slide PDFs
+/slides/**/*.pdf
