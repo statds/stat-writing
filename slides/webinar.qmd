@@ -621,7 +621,7 @@ and build checks.
 
 ## Questions and Materials
 
-- Pi tutorial and simulation files in `slides/pi/`
+- Pi tutorial and simulation files in [`slides/pi/`](https://github.com/statds/stat-writing/tree/main/slides/pi)
 
 - [TexPro skill](https://github.com/jyan-soft/texpro)
 
