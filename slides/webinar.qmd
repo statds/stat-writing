@@ -459,18 +459,42 @@ PDF before sharing it with the clean manuscript and response letter.
 
 ## Bonus 8: Normal Space After Abbreviations
 
-After a lowercase abbreviation like `sec.`, LaTeX may add sentence-end
-spacing. Use `\@` after the period or a control space (`\ `) to request
-ordinary interword spacing:
+After a lowercase abbreviation like `sec.`, use `\@` after the period or a
+control space (`\ `) for ordinary spacing. Uppercase abbreviations like
+`U.S.A.` get ordinary spacing mid-sentence; before a sentence-ending period,
+put `\@` after the acronym [@latex2e-reference2026, sec. 19.7]. The first
+`sec. 3.7` row below shows the default;
+the next two show the fixes.
 
-**With `\@`** `sec.\@ 3.7`
+::: columns
+::: {.column width="48%"}
+**Source**
 
-**With a control space** `sec.\ 3.7`
+~~~tex
+sec. 3.7
+sec.\@ 3.7
+sec.\ 3.7
 
-TeX usually recognizes a period after an uppercase letter as an abbreviation
-period, so `U.S.A. offices` and `Ph.D. students` already get ordinary spacing.
-To end a sentence after an uppercase acronym, put `\@` before the final
-period: `The meeting is in the U.S.A\@. Next, we will discuss ...`
+We met with U.S.A. officials.
+
+The meeting is in the U.S.A\@.
+It begins on Monday.
+~~~
+:::
+::: {.column width="52%"}
+**Typeset output**
+
+~~~{=latex}
+sec. 3.7\par
+sec.\@ 3.7\par
+sec.\ 3.7\par
+\medskip
+We met with U.S.A. officials.\par
+\medskip
+The meeting is in the U.S.A\@. It begins on Monday.
+~~~
+:::
+:::
 
 # Tips on Revision and Responding to Reviewers
 
