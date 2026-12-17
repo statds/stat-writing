@@ -459,17 +459,16 @@ PDF before sharing it with the clean manuscript and response letter.
 
 ## Bonus 8: Normal Space After Abbreviations
 
-Use a control space (`\ `) after an abbreviation when the period does not end
-the sentence. It requests ordinary interword spacing instead of sentence
-spacing:
+After a lowercase abbreviation like `sec.`, LaTeX may add sentence-end
+spacing. Use `\@` after the period or a control space (`\ `) to request
+ordinary interword spacing:
 
-**Acronyms** `U.S.A.\ offices`; `Ph.D.\ students`
+**With `\@`** `sec.\@ 3.7`
 
-**Lowercase abbreviations** `e.g.\ the plot`; `etc.\ in the appendix`
+**With a control space** `sec.\ 3.7`
 
 TeX usually recognizes a period after an uppercase letter as an abbreviation
-period. The control space is especially useful after abbreviations ending in
-lowercase letters.
+period, so `U.S.A. offices` and `Ph.D. students` already get ordinary spacing.
 
 # Tips on Revision and Responding to Reviewers
 
