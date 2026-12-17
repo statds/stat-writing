@@ -14,7 +14,7 @@ format:
     slide-level: 2
     navigation: horizontal
     header-includes: |
-      \setbeamertemplate{navigation symbols}{}
+      \addtobeamertemplate{headline}{}{\vskip0.25in}
       \setbeamertemplate{footline}[page number]
       \usefonttheme[onlymath]{serif}
       \usepackage{amsmath, amssymb, booktabs}

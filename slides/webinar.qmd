@@ -15,9 +15,9 @@ format:
     slide-level: 2
     section-titles: false
     header-includes: |
+      \addtobeamertemplate{headline}{}{\vskip0.25in}
       \definecolor{darkblue}{HTML}{003366}
       \hypersetup{colorlinks=true,linkcolor=darkblue,citecolor=darkblue,urlcolor=darkblue}
-      \setbeamertemplate{navigation symbols}{}
       \setbeamertemplate{footline}{%
         \begin{beamercolorbox}[wd=\paperwidth,ht=2.5ex,dp=1ex,leftskip=1em,rightskip=1em]{section in head/foot}%
           \usebeamerfont{page number in head/foot}%
