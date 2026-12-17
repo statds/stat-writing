@@ -173,7 +173,7 @@ In `xtable`, set `math.style.negative = TRUE` for numeric columns
 For text cells containing trusted LaTeX such as `$-0.24$`,
 `sanitize.text.function = identity` preserves the markup and skips escaping.
 
-## 5. Missing Parentheses Change the Calculation
+## 5. Inline Math Pitfalls
 
 Parentheses are easy to lose when converting a displayed fraction to inline
 slash notation. The fraction bar groups the whole numerator:
