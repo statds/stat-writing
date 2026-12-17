@@ -17,3 +17,6 @@ The first edition of these notes used the **bookdown** R package
 
 Each chapter is a `.qmd` file that begins with a first-level heading (`#`).
 Render the HTML book from the project directory with `quarto render`.
+
+For an AI skill that audits LaTeX manuscripts and explains proposed edits, see
+the [TexPro repository](https://github.com/jyan-soft/texpro).
