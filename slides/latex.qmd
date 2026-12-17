@@ -9,6 +9,7 @@ bibliography: ../book.bib
 csl: apa.csl
 format:
   beamer:
+    pdf-engine: pdflatex
     theme: boxes
     slide-level: 2
     navigation: horizontal
