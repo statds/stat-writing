@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,graphicx,natbib,listings}
+\usepackage[hidelinks]{hyperref}
+
+\title{Approximating Pi by Monte Carlo Simulation}
+\author{Webinar teaching manuscript}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In this paper we are going to look at approximating pi by Monte Carlo. Various things are done for different sample sizes. The results are presented and show that the method works well.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Simulation, Pi, Monte Carlo, Approximation.
+
+\section{Introduction}
+
+There are different ways to calculate $\pi$. \citep{morris2019using} outline principles for designing simulation studies. We are interested in what happens when the sample size increases. A simulation study is reported by Morris et al. below in the references.
+
+This tutorial adapts the repeated-sampling design in \citep{yan2019stat5361}, Exercise~2, to a geometric estimate of $\pi$. Section 2 gives the method, and Section 3 shows some results. \textbf{The main point} is that we can estimate a constant by simulating random points.
+
+\section{Methods}
+
+The area under the upper quarter of the unit circle is given by
+\[
+\frac{\pi}{4}=\int_0^1 \sqrt{1-x^2}\,dx
+\]
+We sample independent pairs $(X_i,Y_i)$ uniformly from the unit square. A point is a hit when $X_i^2+Y_i^2\le 1$. The hit indicator is as follows:
+\[
+H_i=\begin{cases}
+1 & X_i^2+Y_i^2\le 1\\
+0 & X_i^2+Y_i^2>1
+\end{cases}
+\]
+The chance of a hit is the area of the quarter circle. We estimate $\pi$ by four times the fraction of hits.
+
+\[
+\hat\pi=\frac{4}{n}\sum_{i=1}^n H_i
+\]
+
+Each hit has a Bernoulli distribution with probability $p=\pi/4$. Thus the estimator has mean $4p=\pi$ and standard deviation $4\sqrt{p(1-p)/n}$. This expression predicts the change in error spread as the number of simulated points increases.
+
+The sample size is n. In a separate run at each $n$ in $\{100,1000,10000\}$, we generated 100 independent estimates in R. The signed error was defined as $\hat\pi-\pi$, using R's built-in value of pi as the benchmark. For comparison across scales, the relative error would be $\hat\pi-\pi/\pi$. We calculated $RMSE$ as $\sqrt{\frac{1}{100}\sum_{r=1}^{100}e_r^2}$, where $e_r$ is the error in replication $r$. We followed a published framework for simulation studies \citet{morris2019using}.
+
+\section{Results}
+
+There are several things to see in Table 1 and Figure 1. In Table 1 the first column is the size and the next column is the mean, and there are also the minimum and maximum errors, and the benchmark is in the last column. For larger $n$, the $RMSE$ decreases in this experiment. The right panel plots $log(RMSE)$ against $log(n)$ in the sense that both axes use logarithmic scales.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+n & Mean & Min & Max & $RMSE$ & Truth \\ \hline
+\input{results.tex}
+\end{tabular}
+\caption{Results.}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.9\linewidth]{errors.png}
+\caption{Plot of the results.}
+\end{figure}
+
+\section{Discussion}
+
+\textbf{Our results were very good.} The plot shows that the errors were generally less spread out for larger $n$. This matches the fact that an average of independent Bernoulli hits has variance proportional to $1/n$. The estimate is \textbf{easy to compute}. Because the Monte Carlo standard error decreases at rate $n^{-1/2}$, gaining another decimal digit of precision typically requires about 100 times as many points. The 100 replications illustrate sampling variability and introduce simulation error of their own.
+
+\section{Conclusion}
+
+We estimated $\pi$ by counting hits. It worked well and we think that it will be useful for people to understand simulation. The same idea applies to estimating the area of other regions with known bounding boxes.
+
+\section*{Code Availability}
+
+The R script is in the appendix.
+
+\appendix
+\section{Simulation Code}
+
+\lstinputlisting[basicstyle=\ttfamily\small,breaklines=true,language=R]{sim.R}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}
